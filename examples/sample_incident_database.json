@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-2025-001-DATABASE",
+  "title": "Database Connection Pool Exhaustion",
+  "description": "Production database experienced connection pool exhaustion leading to service degradation",
+  "severity": "high",
+  "status": "resolved",
+  "start_time": "2025-01-15T14:30:00Z",
+  "end_time": "2025-01-15T15:15:00Z",
+  "affected_services": [
+    "api-server",
+    "worker-service",
+    "database-primary"
+  ],
+  "reported_by": "monitoring-system",
+  "initial_impact": "API response times increased by 300%, multiple timeout errors"
+}

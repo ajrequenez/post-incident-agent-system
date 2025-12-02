@@ -1,0 +1,39 @@
+# Generated incident reports
+incident_report_*.*
+*.html
+*.md
+!README.md
+!docs/*.md
+
+# Generated configs
+ollama_config.json
+
+# LLM and embedding caches
+.llm_cache/
+.ollama_cache/
+.embeddings_cache/
+.test_llm_cache/
+.test_ollama_cache/
+.test_embeddings_cache/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

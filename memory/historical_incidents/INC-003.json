@@ -1,0 +1,41 @@
+{
+  "incident_id": "INC-20241230-003",
+  "title": "Payment Processing Timeouts - Database Connection Issues",
+  "severity": "critical",
+  "status": "resolved",
+  "start_time": "2024-12-30T10:00:00Z",
+  "end_time": "2024-12-30T11:30:00Z",
+  "affected_services": ["payment-service", "billing-service"],
+  "reported_by": "Platform Team",
+  "root_cause_analysis": {
+    "root_causes": [
+      {
+        "description": "Database connection pool saturation after deployment due to increased connection usage in new feature",
+        "hypothesis": "New payment retry logic in v3.5.0 creates multiple concurrent connections per request",
+        "confidence": 0.90
+      }
+    ],
+    "failure_pattern": "performance_degradation",
+    "affected_components": ["payment-service", "postgres-payment-db"],
+    "contributing_factors": [
+      "Connection pool size not increased with new feature",
+      "No load testing with realistic retry scenarios",
+      "Missing database connection metrics"
+    ]
+  },
+  "resolution": {
+    "actions": [
+      "Increased database connection pool size from 20 to 50",
+      "Optimized retry logic to reuse connections",
+      "Added connection pool monitoring"
+    ],
+    "preventive_measures": [
+      "Mandatory load testing for database-heavy features",
+      "Connection pool capacity planning process"
+    ]
+  },
+  "recommendations": [
+    "Implement connection pool auto-scaling",
+    "Add database connection usage to deployment checklists"
+  ]
+}

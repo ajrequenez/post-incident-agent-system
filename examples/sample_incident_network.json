@@ -1,0 +1,18 @@
+{
+  "incident_id": "INC-2025-004-NETWORK",
+  "title": "API Outage Due to Cloud Networking Issue",
+  "description": "Regional cloud provider networking failure caused complete API service outage across multiple availability zones",
+  "severity": "critical",
+  "status": "resolved",
+  "start_time": "2025-03-10T08:15:00Z",
+  "end_time": "2025-03-10T09:45:00Z",
+  "affected_services": [
+    "api-gateway",
+    "api-service",
+    "load-balancer",
+    "cdn-edge"
+  ],
+  "reported_by": "cloud-provider-alert",
+  "initial_impact": "Complete API unavailability, all endpoints unreachable, 100% request failure rate, customer-facing services down"
+}
+

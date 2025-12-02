@@ -1,0 +1,42 @@
+{
+  "incident_id": "INC-20241205-007",
+  "title": "Log Aggregation Service Down - Disk Space Exhaustion",
+  "severity": "high",
+  "status": "resolved",
+  "start_time": "2024-12-05T08:15:00Z",
+  "end_time": "2024-12-05T09:30:00Z",
+  "affected_services": ["logging-service", "elasticsearch-cluster"],
+  "reported_by": "Infrastructure Team",
+  "root_cause_analysis": {
+    "root_causes": [
+      {
+        "description": "Elasticsearch disk space exhausted due to disabled index lifecycle management policy",
+        "hypothesis": "Recent cluster upgrade inadvertently disabled ILM policy causing old indices to accumulate",
+        "confidence": 0.93
+      }
+    ],
+    "failure_pattern": "resource_exhaustion",
+    "affected_components": ["elasticsearch-cluster", "logging-service"],
+    "contributing_factors": [
+      "ILM policy not validated after upgrade",
+      "No disk space alerts configured",
+      "Missing data retention verification"
+    ]
+  },
+  "resolution": {
+    "actions": [
+      "Deleted old indices manually to free space",
+      "Re-enabled and verified ILM policy",
+      "Added disk space monitoring alerts"
+    ],
+    "preventive_measures": [
+      "Add ILM policy verification to upgrade checklist",
+      "Implement proactive disk space monitoring",
+      "Document data retention policies"
+    ]
+  },
+  "recommendations": [
+    "Automate ILM policy validation",
+    "Implement disk space forecasting and alerts"
+  ]
+}

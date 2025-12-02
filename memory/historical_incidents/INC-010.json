@@ -1,0 +1,42 @@
+{
+  "incident_id": "INC-20241209-010",
+  "title": "Billing Service Timeouts - Database Connection Pool Saturation",
+  "severity": "critical",
+  "status": "resolved",
+  "start_time": "2024-12-09T09:00:00Z",
+  "end_time": "2024-12-09T10:15:00Z",
+  "affected_services": ["billing-service", "payment-service"],
+  "reported_by": "Platform Team",
+  "root_cause_analysis": {
+    "root_causes": [
+      {
+        "description": "Database connection pool exhausted during monthly billing run due to inefficient batch processing",
+        "hypothesis": "Monthly billing job processes records serially holding connections for extended periods",
+        "confidence": 0.91
+      }
+    ],
+    "failure_pattern": "performance_degradation",
+    "affected_components": ["billing-service", "postgres-billing-db"],
+    "contributing_factors": [
+      "Batch processing not optimized for large datasets",
+      "Connection held for entire batch instead of per-record",
+      "No connection pool size planning for batch jobs"
+    ]
+  },
+  "resolution": {
+    "actions": [
+      "Killed long-running batch job",
+      "Optimized batch processing to release connections between records",
+      "Increased connection pool size for batch processing window"
+    ],
+    "preventive_measures": [
+      "Implement connection pooling best practices for batch jobs",
+      "Add monitoring for batch job connection usage",
+      "Schedule batch jobs during low-traffic periods"
+    ]
+  },
+  "recommendations": [
+    "Implement batch processing with connection pooling",
+    "Add capacity planning for scheduled batch operations"
+  ]
+}

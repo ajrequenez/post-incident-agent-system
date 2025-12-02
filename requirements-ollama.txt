@@ -1,0 +1,22 @@
+# Ollama Integration Requirements
+# For fully offline LLM operation
+
+# Core dependencies for offline embeddings
+sentence-transformers>=2.2.0
+torch>=2.0.0
+numpy>=1.24.0
+
+# Optional: For better performance on certain platforms
+# Uncomment if needed:
+
+# For NVIDIA GPU support
+# nvidia-ml-py>=11.495.46
+
+# For faster tokenization
+# tokenizers>=0.13.0
+
+# For advanced similarity search (optional)
+# faiss-cpu>=1.7.4
+
+# Visualization and monitoring (optional)
+# tqdm>=4.65.0

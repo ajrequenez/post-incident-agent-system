@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-border;
+  }
+  
+  body {
+    @apply bg-dark-bg text-dark-text antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-surfaceHover;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-dark-surface/80 backdrop-blur-md border border-dark-border/50;
+  }
+
+  .glass-hover {
+    @apply glass hover:bg-dark-surfaceHover/80 transition-colors;
+  }
+
+  .card {
+    @apply glass rounded-lg p-4 shadow-lg;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-dark-accent text-white hover:bg-dark-accentHover;
+  }
+
+  .btn-secondary {
+    @apply btn glass-hover text-dark-text;
+  }
+
+  .btn-danger {
+    @apply btn bg-dark-error text-white hover:opacity-90;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-dark-surface border border-dark-border rounded-lg
+           text-dark-text placeholder-dark-textMuted focus:outline-none
+           focus:ring-2 focus:ring-dark-accent focus:border-transparent;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-dark-success/20 text-dark-success;
+  }
+
+  .badge-warning {
+    @apply badge bg-dark-warning/20 text-dark-warning;
+  }
+
+  .badge-error {
+    @apply badge bg-dark-error/20 text-dark-error;
+  }
+
+  .badge-info {
+    @apply badge bg-dark-accent/20 text-dark-accent;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-dark-accent to-blue-400 bg-clip-text text-transparent;
+  }
+}
+

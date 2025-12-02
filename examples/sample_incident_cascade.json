@@ -1,0 +1,18 @@
+{
+  "incident_id": "INC-2025-003-CASCADE",
+  "title": "Cascading Service Failure",
+  "description": "API gateway timeout triggered cascade failure across multiple downstream services",
+  "severity": "critical",
+  "status": "resolved",
+  "start_time": "2025-01-17T16:45:00Z",
+  "end_time": "2025-01-17T17:30:00Z",
+  "affected_services": [
+    "api-gateway",
+    "auth-service",
+    "user-service",
+    "payment-service",
+    "notification-service"
+  ],
+  "reported_by": "automated-alert",
+  "initial_impact": "Complete service outage, all API endpoints returned 503 errors, 100% error rate"
+}

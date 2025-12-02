@@ -1,0 +1,876 @@
+{
+  "INC-20250106-001": {
+    "incident_id": "INC-20250106-001",
+    "stored_at": "2025-12-02T02:53:22.286479Z",
+    "keywords": [
+      "performance_degradation",
+      "missing",
+      "payment-service",
+      "doesn",
+      "unresponsive",
+      "critical",
+      "properly",
+      "exhausted",
+      "api",
+      "path",
+      "timeout",
+      "configuration",
+      "postgres-payment-db",
+      "code",
+      "deployment",
+      "service",
+      "checkout-service",
+      "release",
+      "introduced",
+      "due",
+      "connections",
+      "payment",
+      "database",
+      "connection",
+      "pool"
+    ],
+    "data": {
+      "incident_id": "INC-20250106-001",
+      "title": "Payment API Unresponsive - Database Connection Pool Exhausted",
+      "severity": "critical",
+      "status": "resolved",
+      "start_time": "2025-01-06T09:15:00Z",
+      "end_time": "2025-01-06T10:45:00Z",
+      "affected_services": [
+        "payment-service",
+        "checkout-service"
+      ],
+      "reported_by": "Platform Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Database connection pool exhausted due to missing connection timeout configuration in payment-service v3.2.0",
+            "hypothesis": "Deployment of payment-service v3.2.0 introduced a code path that doesn't properly release database connections",
+            "confidence": 0.92
+          }
+        ],
+        "failure_pattern": "performance_degradation",
+        "affected_components": [
+          "payment-service",
+          "postgres-payment-db"
+        ],
+        "contributing_factors": [
+          "No connection timeout configured",
+          "Missing connection pool monitoring",
+          "Insufficient load testing before deployment"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Rolled back payment-service to v3.1.5",
+          "Added connection timeout configuration",
+          "Implemented connection pool monitoring"
+        ],
+        "preventive_measures": [
+          "Add pre-deployment connection leak testing",
+          "Implement automatic connection pool alerts at 80% capacity"
+        ]
+      },
+      "recommendations": [
+        "Implement stricter pre-deployment testing for database interactions",
+        "Add connection pool monitoring dashboards"
+      ]
+    }
+  },
+  "INC-20241218-002": {
+    "incident_id": "INC-20241218-002",
+    "stored_at": "2025-12-02T02:53:22.289417Z",
+    "keywords": [
+      "user-service",
+      "errors",
+      "garbage",
+      "leak",
+      "auth-service",
+      "not",
+      "gradual",
+      "objects",
+      "user",
+      "circular",
+      "memory",
+      "layer",
+      "session",
+      "causing",
+      "implementation",
+      "session-cache",
+      "service",
+      "exhaustion",
+      "references",
+      "due",
+      "high",
+      "resource_exhaustion",
+      "cache",
+      "collected",
+      "oom"
+    ],
+    "data": {
+      "incident_id": "INC-20241218-002",
+      "title": "User Service OOM Errors - Memory Leak",
+      "severity": "high",
+      "status": "resolved",
+      "start_time": "2024-12-18T14:30:00Z",
+      "end_time": "2024-12-18T16:15:00Z",
+      "affected_services": [
+        "user-service",
+        "auth-service"
+      ],
+      "reported_by": "Backend Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Memory leak in session cache implementation causing gradual memory exhaustion",
+            "hypothesis": "Session objects not being garbage collected due to circular references in cache layer",
+            "confidence": 0.88
+          }
+        ],
+        "failure_pattern": "resource_exhaustion",
+        "affected_components": [
+          "user-service",
+          "session-cache"
+        ],
+        "contributing_factors": [
+          "No memory usage alerts configured",
+          "Cache eviction policy not working correctly",
+          "Insufficient memory profiling during development"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Restarted user-service pods",
+          "Fixed circular reference in session cache",
+          "Implemented proper cache eviction"
+        ],
+        "preventive_measures": [
+          "Add memory usage monitoring with alerts",
+          "Regular memory profiling in staging environment"
+        ]
+      },
+      "recommendations": [
+        "Implement automatic pod restart on high memory usage",
+        "Add memory leak detection to CI/CD pipeline"
+      ]
+    }
+  },
+  "INC-20241230-003": {
+    "incident_id": "INC-20241230-003",
+    "stored_at": "2025-12-02T02:53:22.292265Z",
+    "keywords": [
+      "per",
+      "usage",
+      "performance_degradation",
+      "feature",
+      "processing",
+      "after",
+      "logic",
+      "new",
+      "payment-service",
+      "billing-service",
+      "retry",
+      "issues",
+      "increased",
+      "critical",
+      "creates",
+      "concurrent",
+      "postgres-payment-db",
+      "deployment",
+      "timeouts",
+      "saturation",
+      "due",
+      "multiple",
+      "connections",
+      "payment",
+      "database",
+      "connection",
+      "pool",
+      "request"
+    ],
+    "data": {
+      "incident_id": "INC-20241230-003",
+      "title": "Payment Processing Timeouts - Database Connection Issues",
+      "severity": "critical",
+      "status": "resolved",
+      "start_time": "2024-12-30T10:00:00Z",
+      "end_time": "2024-12-30T11:30:00Z",
+      "affected_services": [
+        "payment-service",
+        "billing-service"
+      ],
+      "reported_by": "Platform Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Database connection pool saturation after deployment due to increased connection usage in new feature",
+            "hypothesis": "New payment retry logic in v3.5.0 creates multiple concurrent connections per request",
+            "confidence": 0.9
+          }
+        ],
+        "failure_pattern": "performance_degradation",
+        "affected_components": [
+          "payment-service",
+          "postgres-payment-db"
+        ],
+        "contributing_factors": [
+          "Connection pool size not increased with new feature",
+          "No load testing with realistic retry scenarios",
+          "Missing database connection metrics"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Increased database connection pool size from 20 to 50",
+          "Optimized retry logic to reuse connections",
+          "Added connection pool monitoring"
+        ],
+        "preventive_measures": [
+          "Mandatory load testing for database-heavy features",
+          "Connection pool capacity planning process"
+        ]
+      },
+      "recommendations": [
+        "Implement connection pool auto-scaling",
+        "Add database connection usage to deployment checklists"
+      ]
+    }
+  },
+  "INC-20250103-004": {
+    "incident_id": "INC-20250103-004",
+    "stored_at": "2025-12-02T02:53:22.294163Z",
+    "keywords": [
+      "column",
+      "table",
+      "feature",
+      "gateway",
+      "new",
+      "missing",
+      "api-gateway",
+      "product-service",
+      "downstream",
+      "index",
+      "cascading",
+      "degradation",
+      "full",
+      "scanning",
+      "query",
+      "api",
+      "added",
+      "timeout",
+      "causing",
+      "service",
+      "cascade",
+      "timeouts",
+      "postgres-product-db",
+      "due",
+      "without",
+      "high",
+      "database",
+      "delays",
+      "product",
+      "recently",
+      "performance"
+    ],
+    "data": {
+      "incident_id": "INC-20250103-004",
+      "title": "API Gateway Timeout - Downstream Service Delays",
+      "severity": "high",
+      "status": "resolved",
+      "start_time": "2025-01-03T15:20:00Z",
+      "end_time": "2025-01-03T16:00:00Z",
+      "affected_services": [
+        "api-gateway",
+        "product-service"
+      ],
+      "reported_by": "API Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Product service database query performance degradation due to missing index on recently added column",
+            "hypothesis": "New feature query scanning full table without index causing cascading timeouts",
+            "confidence": 0.85
+          }
+        ],
+        "failure_pattern": "cascade",
+        "affected_components": [
+          "product-service",
+          "postgres-product-db"
+        ],
+        "contributing_factors": [
+          "Missing database index on new column",
+          "No query performance testing before deployment",
+          "Circuit breaker timeout too high"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Added missing database index",
+          "Optimized query to use indexed columns",
+          "Reduced circuit breaker timeout from 10s to 5s"
+        ],
+        "preventive_measures": [
+          "Mandatory query performance analysis for schema changes",
+          "Add database query monitoring to dashboards"
+        ]
+      },
+      "recommendations": [
+        "Implement query performance regression testing",
+        "Review and optimize circuit breaker configurations"
+      ]
+    }
+  },
+  "INC-20241223-005": {
+    "incident_id": "INC-20241223-005",
+    "stored_at": "2025-12-02T02:53:22.296518Z",
+    "keywords": [
+      "unexpected",
+      "capacity",
+      "scaling",
+      "traffic",
+      "preparation",
+      "marketing",
+      "drove",
+      "load-balancer",
+      "critical",
+      "inventory-service",
+      "planning",
+      "launched",
+      "normal",
+      "infrastructure",
+      "overload",
+      "sale",
+      "service",
+      "campaign",
+      "10x",
+      "checkout-service",
+      "engineering",
+      "without",
+      "spike",
+      "holiday",
+      "resource_exhaustion",
+      "notification"
+    ],
+    "data": {
+      "incident_id": "INC-20241223-005",
+      "title": "Service Overload - Unexpected Traffic Spike",
+      "severity": "critical",
+      "status": "resolved",
+      "start_time": "2024-12-23T11:00:00Z",
+      "end_time": "2024-12-23T12:30:00Z",
+      "affected_services": [
+        "checkout-service",
+        "inventory-service"
+      ],
+      "reported_by": "Platform Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Marketing campaign drove 10x normal traffic without capacity planning notification to engineering",
+            "hypothesis": "Holiday sale campaign launched without infrastructure scaling preparation",
+            "confidence": 0.95
+          }
+        ],
+        "failure_pattern": "resource_exhaustion",
+        "affected_components": [
+          "checkout-service",
+          "inventory-service",
+          "load-balancer"
+        ],
+        "contributing_factors": [
+          "No communication between marketing and engineering",
+          "Auto-scaling not configured for anticipated load",
+          "Rate limiting not enabled"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Manually scaled checkout-service from 5 to 25 pods",
+          "Enabled rate limiting on API gateway",
+          "Added capacity for inventory-service"
+        ],
+        "preventive_measures": [
+          "Establish marketing-engineering coordination process",
+          "Pre-configure auto-scaling for known events",
+          "Implement proactive capacity planning"
+        ]
+      },
+      "recommendations": [
+        "Create campaign launch checklist with infrastructure review",
+        "Implement predictive auto-scaling based on marketing calendar"
+      ]
+    }
+  },
+  "INC-20241211-006": {
+    "incident_id": "INC-20241211-006",
+    "stored_at": "2025-12-02T02:53:22.299687Z",
+    "keywords": [
+      "order",
+      "leaving",
+      "performance_degradation",
+      "processing",
+      "transactions",
+      "not",
+      "notification-service",
+      "issues",
+      "committed",
+      "running",
+      "properly",
+      "exhausted",
+      "order-service",
+      "handling",
+      "degraded",
+      "bug",
+      "deployment",
+      "service",
+      "introduced",
+      "due",
+      "high",
+      "connections",
+      "database",
+      "long",
+      "connection",
+      "pool",
+      "transaction",
+      "postgres-order-db",
+      "open"
+    ],
+    "data": {
+      "incident_id": "INC-20241211-006",
+      "title": "Order Service Degraded - Database Connection Pool Issues",
+      "severity": "high",
+      "status": "resolved",
+      "start_time": "2024-12-11T13:45:00Z",
+      "end_time": "2024-12-11T14:30:00Z",
+      "affected_services": [
+        "order-service",
+        "notification-service"
+      ],
+      "reported_by": "Backend Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Database connection pool exhausted due to long-running transactions not being properly committed",
+            "hypothesis": "Order processing deployment v2.8.0 introduced transaction handling bug leaving connections open",
+            "confidence": 0.87
+          }
+        ],
+        "failure_pattern": "performance_degradation",
+        "affected_components": [
+          "order-service",
+          "postgres-order-db"
+        ],
+        "contributing_factors": [
+          "Missing transaction timeout configuration",
+          "No detection of long-running transactions",
+          "Insufficient integration testing for transaction handling"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Rolled back order-service to v2.7.3",
+          "Killed long-running transactions manually",
+          "Fixed transaction commit bug in code"
+        ],
+        "preventive_measures": [
+          "Add transaction timeout configuration",
+          "Implement monitoring for long-running transactions",
+          "Add transaction handling tests to test suite"
+        ]
+      },
+      "recommendations": [
+        "Implement automatic transaction timeout enforcement",
+        "Add database transaction metrics to monitoring"
+      ]
+    }
+  },
+  "INC-20241205-007": {
+    "incident_id": "INC-20241205-007",
+    "stored_at": "2025-12-02T02:53:22.302013Z",
+    "keywords": [
+      "aggregation",
+      "recent",
+      "old",
+      "elasticsearch",
+      "index",
+      "upgrade",
+      "exhausted",
+      "cluster",
+      "disabled",
+      "management",
+      "down",
+      "log",
+      "ilm",
+      "lifecycle",
+      "causing",
+      "indices",
+      "service",
+      "accumulate",
+      "exhaustion",
+      "space",
+      "due",
+      "high",
+      "elasticsearch-cluster",
+      "disk",
+      "resource_exhaustion",
+      "policy",
+      "inadvertently",
+      "logging-service"
+    ],
+    "data": {
+      "incident_id": "INC-20241205-007",
+      "title": "Log Aggregation Service Down - Disk Space Exhaustion",
+      "severity": "high",
+      "status": "resolved",
+      "start_time": "2024-12-05T08:15:00Z",
+      "end_time": "2024-12-05T09:30:00Z",
+      "affected_services": [
+        "logging-service",
+        "elasticsearch-cluster"
+      ],
+      "reported_by": "Infrastructure Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Elasticsearch disk space exhausted due to disabled index lifecycle management policy",
+            "hypothesis": "Recent cluster upgrade inadvertently disabled ILM policy causing old indices to accumulate",
+            "confidence": 0.93
+          }
+        ],
+        "failure_pattern": "resource_exhaustion",
+        "affected_components": [
+          "elasticsearch-cluster",
+          "logging-service"
+        ],
+        "contributing_factors": [
+          "ILM policy not validated after upgrade",
+          "No disk space alerts configured",
+          "Missing data retention verification"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Deleted old indices manually to free space",
+          "Re-enabled and verified ILM policy",
+          "Added disk space monitoring alerts"
+        ],
+        "preventive_measures": [
+          "Add ILM policy verification to upgrade checklist",
+          "Implement proactive disk space monitoring",
+          "Document data retention policies"
+        ]
+      },
+      "recommendations": [
+        "Automate ILM policy validation",
+        "Implement disk space forecasting and alerts"
+      ]
+    }
+  },
+  "INC-20241216-008": {
+    "incident_id": "INC-20241216-008",
+    "stored_at": "2025-12-02T02:53:22.304550Z",
+    "keywords": [
+      "medium",
+      "users",
+      "queue",
+      "caused",
+      "served",
+      "messages",
+      "product-service",
+      "invalidation",
+      "missed",
+      "data",
+      "redis",
+      "redis-cache",
+      "network",
+      "product",
+      "data_inconsistency",
+      "timeout",
+      "stale",
+      "message-queue",
+      "partition",
+      "message",
+      "service",
+      "backed",
+      "between",
+      "due",
+      "pub",
+      "failure",
+      "connection",
+      "sub",
+      "cache"
+    ],
+    "data": {
+      "incident_id": "INC-20241216-008",
+      "title": "Stale Data Served to Users - Cache Invalidation Failure",
+      "severity": "medium",
+      "status": "resolved",
+      "start_time": "2024-12-16T10:30:00Z",
+      "end_time": "2024-12-16T11:15:00Z",
+      "affected_services": [
+        "product-service",
+        "redis-cache"
+      ],
+      "reported_by": "Backend Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Cache invalidation message queue backed up due to Redis Pub/Sub connection timeout",
+            "hypothesis": "Network partition between product-service and Redis caused missed invalidation messages",
+            "confidence": 0.82
+          }
+        ],
+        "failure_pattern": "data_inconsistency",
+        "affected_components": [
+          "product-service",
+          "redis-cache",
+          "message-queue"
+        ],
+        "contributing_factors": [
+          "No retry logic for cache invalidation",
+          "Network connectivity not monitored",
+          "TTL on cached data too long (24 hours)"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Flushed all product cache entries",
+          "Fixed Redis connection handling with retry logic",
+          "Reduced cache TTL from 24h to 6h"
+        ],
+        "preventive_measures": [
+          "Add retry logic for cache invalidation",
+          "Monitor Redis connection health",
+          "Implement cache staleness detection"
+        ]
+      },
+      "recommendations": [
+        "Implement cache-aside pattern with database fallback",
+        "Add cache consistency verification tests"
+      ]
+    }
+  },
+  "INC-20241228-009": {
+    "incident_id": "INC-20241228-009",
+    "stored_at": "2025-12-02T02:53:22.307499Z",
+    "keywords": [
+      "medium",
+      "changed",
+      "suboptimal",
+      "performance_degradation",
+      "caused",
+      "routes",
+      "cross",
+      "provider",
+      "traffic",
+      "20ms",
+      "200ms",
+      "bgp",
+      "change",
+      "api-gateway",
+      "latency",
+      "through",
+      "cloud",
+      "increasing",
+      "network-infrastructure",
+      "window",
+      "network",
+      "cloud-provider-routing",
+      "path",
+      "region",
+      "route",
+      "recommendation-service",
+      "routing",
+      "maintenance",
+      "spike",
+      "communication"
+    ],
+    "data": {
+      "incident_id": "INC-20241228-009",
+      "title": "Cross-Region Communication Latency Spike",
+      "severity": "medium",
+      "status": "resolved",
+      "start_time": "2024-12-28T16:00:00Z",
+      "end_time": "2024-12-28T17:00:00Z",
+      "affected_services": [
+        "api-gateway",
+        "recommendation-service"
+      ],
+      "reported_by": "Infrastructure Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Network routing change by cloud provider caused traffic to route through suboptimal path",
+            "hypothesis": "Cloud provider maintenance window changed BGP routes increasing latency from 20ms to 200ms",
+            "confidence": 0.78
+          }
+        ],
+        "failure_pattern": "performance_degradation",
+        "affected_components": [
+          "network-infrastructure",
+          "cloud-provider-routing"
+        ],
+        "contributing_factors": [
+          "No monitoring of inter-region latency",
+          "Single region dependency for recommendation service",
+          "No automatic failover to backup region"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Contacted cloud provider about routing issue",
+          "Temporarily failed over to backup region",
+          "Provider restored optimal routing after maintenance"
+        ],
+        "preventive_measures": [
+          "Add cross-region latency monitoring",
+          "Implement automatic failover based on latency thresholds",
+          "Deploy recommendation service to multiple regions"
+        ]
+      },
+      "recommendations": [
+        "Implement multi-region active-active architecture",
+        "Add latency-based routing policies"
+      ]
+    }
+  },
+  "INC-20241209-010": {
+    "incident_id": "INC-20241209-010",
+    "stored_at": "2025-12-02T02:53:22.310242Z",
+    "keywords": [
+      "performance_degradation",
+      "during",
+      "processing",
+      "periods",
+      "billing",
+      "postgres-billing-db",
+      "payment-service",
+      "billing-service",
+      "monthly",
+      "job",
+      "critical",
+      "exhausted",
+      "serially",
+      "batch",
+      "service",
+      "inefficient",
+      "timeouts",
+      "saturation",
+      "due",
+      "records",
+      "extended",
+      "connections",
+      "database",
+      "run",
+      "connection",
+      "pool",
+      "holding",
+      "processes"
+    ],
+    "data": {
+      "incident_id": "INC-20241209-010",
+      "title": "Billing Service Timeouts - Database Connection Pool Saturation",
+      "severity": "critical",
+      "status": "resolved",
+      "start_time": "2024-12-09T09:00:00Z",
+      "end_time": "2024-12-09T10:15:00Z",
+      "affected_services": [
+        "billing-service",
+        "payment-service"
+      ],
+      "reported_by": "Platform Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "description": "Database connection pool exhausted during monthly billing run due to inefficient batch processing",
+            "hypothesis": "Monthly billing job processes records serially holding connections for extended periods",
+            "confidence": 0.91
+          }
+        ],
+        "failure_pattern": "performance_degradation",
+        "affected_components": [
+          "billing-service",
+          "postgres-billing-db"
+        ],
+        "contributing_factors": [
+          "Batch processing not optimized for large datasets",
+          "Connection held for entire batch instead of per-record",
+          "No connection pool size planning for batch jobs"
+        ]
+      },
+      "resolution": {
+        "actions": [
+          "Killed long-running batch job",
+          "Optimized batch processing to release connections between records",
+          "Increased connection pool size for batch processing window"
+        ],
+        "preventive_measures": [
+          "Implement connection pooling best practices for batch jobs",
+          "Add monitoring for batch job connection usage",
+          "Schedule batch jobs during low-traffic periods"
+        ]
+      },
+      "recommendations": [
+        "Implement batch processing with connection pooling",
+        "Add capacity planning for scheduled batch operations"
+      ]
+    }
+  },
+  "INC-2025-001-DATABASE": {
+    "incident_id": "INC-2025-001-DATABASE",
+    "stored_at": "2025-12-02T02:53:24.838635Z",
+    "keywords": [
+      "health-checker",
+      "monitoring-system",
+      "performance_degradation",
+      "high",
+      "check",
+      "api-server",
+      "database",
+      "connection",
+      "pool",
+      "api-service",
+      "service",
+      "failed",
+      "health",
+      "exhaustion",
+      "web-service",
+      "api-gateway"
+    ],
+    "data": {
+      "incident_id": "INC-2025-001-DATABASE",
+      "title": "Database Connection Pool Exhaustion",
+      "severity": "high",
+      "status": "resolved",
+      "start_time": "2025-01-15T14:30:00Z",
+      "end_time": "2025-01-15T16:45:00Z",
+      "affected_services": [
+        "database",
+        "api-service",
+        "web-service"
+      ],
+      "reported_by": "Platform Team",
+      "root_cause_analysis": {
+        "root_causes": [
+          {
+            "timestamp": "2025-01-15T14:33:00+00:00Z",
+            "component": "health-checker",
+            "description": "Service health check failed",
+            "confidence": 0.85
+          }
+        ],
+        "contributing_factors": [],
+        "affected_components": [
+          "health-checker",
+          "monitoring-system",
+          "api-server",
+          "database",
+          "api-service",
+          "web-service",
+          "api-gateway"
+        ],
+        "failure_pattern": "performance_degradation"
+      }
+    }
+  }
+}

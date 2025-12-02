@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-2025-002-MEMORY",
+  "title": "Memory Leak in Worker Service",
+  "description": "Worker service experienced progressive memory leak causing OOM errors and pod restarts",
+  "severity": "critical",
+  "status": "resolved",
+  "start_time": "2025-01-16T09:00:00Z",
+  "end_time": "2025-01-16T10:30:00Z",
+  "affected_services": [
+    "worker-service",
+    "queue-processor"
+  ],
+  "reported_by": "on-call-engineer",
+  "initial_impact": "Worker pods crashed repeatedly, queue backlog increased, processing delays of 2+ hours"
+}

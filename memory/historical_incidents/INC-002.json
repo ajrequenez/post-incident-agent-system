@@ -1,0 +1,41 @@
+{
+  "incident_id": "INC-20241218-002",
+  "title": "User Service OOM Errors - Memory Leak",
+  "severity": "high",
+  "status": "resolved",
+  "start_time": "2024-12-18T14:30:00Z",
+  "end_time": "2024-12-18T16:15:00Z",
+  "affected_services": ["user-service", "auth-service"],
+  "reported_by": "Backend Team",
+  "root_cause_analysis": {
+    "root_causes": [
+      {
+        "description": "Memory leak in session cache implementation causing gradual memory exhaustion",
+        "hypothesis": "Session objects not being garbage collected due to circular references in cache layer",
+        "confidence": 0.88
+      }
+    ],
+    "failure_pattern": "resource_exhaustion",
+    "affected_components": ["user-service", "session-cache"],
+    "contributing_factors": [
+      "No memory usage alerts configured",
+      "Cache eviction policy not working correctly",
+      "Insufficient memory profiling during development"
+    ]
+  },
+  "resolution": {
+    "actions": [
+      "Restarted user-service pods",
+      "Fixed circular reference in session cache",
+      "Implemented proper cache eviction"
+    ],
+    "preventive_measures": [
+      "Add memory usage monitoring with alerts",
+      "Regular memory profiling in staging environment"
+    ]
+  },
+  "recommendations": [
+    "Implement automatic pod restart on high memory usage",
+    "Add memory leak detection to CI/CD pipeline"
+  ]
+}

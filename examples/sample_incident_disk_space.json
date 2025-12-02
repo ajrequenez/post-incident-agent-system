@@ -1,0 +1,19 @@
+{
+  "incident_id": "INC-2025-006-DISK",
+  "title": "Database Performance Degradation Due to Low Disk Space",
+  "description": "Database primary instance ran out of disk space causing severe performance degradation, query timeouts, and transaction failures",
+  "severity": "high",
+  "status": "resolved",
+  "start_time": "2025-02-20T11:20:00Z",
+  "end_time": "2025-02-20T13:10:00Z",
+  "affected_services": [
+    "database-primary",
+    "database-replica",
+    "api-service",
+    "analytics-service",
+    "reporting-service"
+  ],
+  "reported_by": "database-monitoring",
+  "initial_impact": "Database queries timing out, transaction failures, API response times increased 500%, analytics queries failing"
+}
+

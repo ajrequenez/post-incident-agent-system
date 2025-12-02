@@ -1,0 +1,18 @@
+{
+  "incident_id": "INC-2025-005-DST",
+  "title": "Scheduled Cloud Job Failure Due to Daylight Savings Change",
+  "description": "Critical scheduled batch job failed during daylight savings time transition due to timezone handling bug in scheduler",
+  "severity": "high",
+  "status": "resolved",
+  "start_time": "2025-03-09T06:00:00Z",
+  "end_time": "2025-03-09T08:30:00Z",
+  "affected_services": [
+    "batch-processor",
+    "scheduler-service",
+    "data-pipeline",
+    "report-generator"
+  ],
+  "reported_by": "scheduled-job-monitor",
+  "initial_impact": "Daily batch processing failed, data pipeline backlog, financial reports delayed, downstream systems missing critical data"
+}
+

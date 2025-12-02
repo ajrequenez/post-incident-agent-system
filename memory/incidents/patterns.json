@@ -1,0 +1,313 @@
+{
+  "recurring_root_causes": {
+    "connection_database_pool": {
+      "description": "Database connection pool exhausted due to missing connection timeout configuration in payment-servic",
+      "keywords": [
+        "database",
+        "connection",
+        "pool",
+        "exhausted",
+        "due",
+        "missing",
+        "connection",
+        "timeout",
+        "configuration",
+        "payment",
+        "service"
+      ],
+      "count": 4,
+      "incidents": [
+        "INC-20250106-001",
+        "INC-20241230-003",
+        "INC-20241211-006",
+        "INC-20241209-010"
+      ]
+    },
+    "leak_memory_session": {
+      "description": "Memory leak in session cache implementation causing gradual memory exhaustion",
+      "keywords": [
+        "memory",
+        "leak",
+        "session",
+        "cache",
+        "implementation",
+        "causing",
+        "gradual",
+        "memory",
+        "exhaustion"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-20241218-002"
+      ]
+    },
+    "database_product_service": {
+      "description": "Product service database query performance degradation due to missing index on recently added column",
+      "keywords": [
+        "product",
+        "service",
+        "database",
+        "query",
+        "performance",
+        "degradation",
+        "due",
+        "missing",
+        "index",
+        "recently",
+        "added",
+        "column"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-20250103-004"
+      ]
+    },
+    "campaign_drove_marketing": {
+      "description": "Marketing campaign drove 10x normal traffic without capacity planning notification to engineering",
+      "keywords": [
+        "marketing",
+        "campaign",
+        "drove",
+        "10x",
+        "normal",
+        "traffic",
+        "without",
+        "capacity",
+        "planning",
+        "notification",
+        "engineering"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-20241223-005"
+      ]
+    },
+    "disk_elasticsearch_space": {
+      "description": "Elasticsearch disk space exhausted due to disabled index lifecycle management policy",
+      "keywords": [
+        "elasticsearch",
+        "disk",
+        "space",
+        "exhausted",
+        "due",
+        "disabled",
+        "index",
+        "lifecycle",
+        "management",
+        "policy"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-20241205-007"
+      ]
+    },
+    "cache_invalidation_message": {
+      "description": "Cache invalidation message queue backed up due to Redis Pub/Sub connection timeout",
+      "keywords": [
+        "cache",
+        "invalidation",
+        "message",
+        "queue",
+        "backed",
+        "due",
+        "redis",
+        "pub",
+        "sub",
+        "connection",
+        "timeout"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-20241216-008"
+      ]
+    },
+    "change_network_routing": {
+      "description": "Network routing change by cloud provider caused traffic to route through suboptimal path",
+      "keywords": [
+        "network",
+        "routing",
+        "change",
+        "cloud",
+        "provider",
+        "caused",
+        "traffic",
+        "route",
+        "through",
+        "suboptimal",
+        "path"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-20241228-009"
+      ]
+    },
+    "check_health_service": {
+      "description": "Service health check failed",
+      "keywords": [
+        "service",
+        "health",
+        "check",
+        "failed"
+      ],
+      "count": 1,
+      "incidents": [
+        "INC-2025-001-DATABASE"
+      ]
+    }
+  },
+  "time_patterns": {
+    "Monday": {
+      "count": 5,
+      "incidents": [
+        "INC-20250106-001",
+        "INC-20241230-003",
+        "INC-20241223-005",
+        "INC-20241216-008",
+        "INC-20241209-010"
+      ]
+    },
+    "hour_09": {
+      "count": 2,
+      "incidents": [
+        "INC-20250106-001",
+        "INC-20241209-010"
+      ]
+    },
+    "Wednesday": {
+      "count": 3,
+      "incidents": [
+        "INC-20241218-002",
+        "INC-20241211-006",
+        "INC-2025-001-DATABASE"
+      ]
+    },
+    "hour_14": {
+      "count": 2,
+      "incidents": [
+        "INC-20241218-002",
+        "INC-2025-001-DATABASE"
+      ]
+    },
+    "hour_10": {
+      "count": 2,
+      "incidents": [
+        "INC-20241230-003",
+        "INC-20241216-008"
+      ]
+    },
+    "Friday": {
+      "count": 1,
+      "incidents": [
+        "INC-20250103-004"
+      ]
+    },
+    "hour_15": {
+      "count": 1,
+      "incidents": [
+        "INC-20250103-004"
+      ]
+    },
+    "hour_11": {
+      "count": 1,
+      "incidents": [
+        "INC-20241223-005"
+      ]
+    },
+    "hour_13": {
+      "count": 1,
+      "incidents": [
+        "INC-20241211-006"
+      ]
+    },
+    "Thursday": {
+      "count": 1,
+      "incidents": [
+        "INC-20241205-007"
+      ]
+    },
+    "hour_08": {
+      "count": 1,
+      "incidents": [
+        "INC-20241205-007"
+      ]
+    },
+    "Saturday": {
+      "count": 1,
+      "incidents": [
+        "INC-20241228-009"
+      ]
+    },
+    "hour_16": {
+      "count": 1,
+      "incidents": [
+        "INC-20241228-009"
+      ]
+    }
+  },
+  "deployment_correlations": {
+    "payment-service": {
+      "count": 2,
+      "incidents": [
+        "INC-20250106-001",
+        "INC-20241230-003"
+      ]
+    },
+    "checkout-service": {
+      "count": 1,
+      "incidents": [
+        "INC-20250106-001"
+      ]
+    },
+    "billing-service": {
+      "count": 1,
+      "incidents": [
+        "INC-20241230-003"
+      ]
+    },
+    "order-service": {
+      "count": 1,
+      "incidents": [
+        "INC-20241211-006"
+      ]
+    },
+    "notification-service": {
+      "count": 1,
+      "incidents": [
+        "INC-20241211-006"
+      ]
+    }
+  },
+  "team_patterns": {
+    "Platform Team": {
+      "count": 5,
+      "incidents": [
+        "INC-20250106-001",
+        "INC-20241230-003",
+        "INC-20241223-005",
+        "INC-20241209-010",
+        "INC-2025-001-DATABASE"
+      ]
+    },
+    "Backend Team": {
+      "count": 3,
+      "incidents": [
+        "INC-20241218-002",
+        "INC-20241211-006",
+        "INC-20241216-008"
+      ]
+    },
+    "API Team": {
+      "count": 1,
+      "incidents": [
+        "INC-20250103-004"
+      ]
+    },
+    "Infrastructure Team": {
+      "count": 2,
+      "incidents": [
+        "INC-20241205-007",
+        "INC-20241228-009"
+      ]
+    }
+  }
+}

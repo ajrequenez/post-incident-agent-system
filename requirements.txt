@@ -1,0 +1,76 @@
+# Post-Incident Intelligence System
+# ==================================
+# Core system uses only Python standard library (no dependencies required)
+# All dependencies below are OPTIONAL - system falls back to mock data/responses
+
+# Python >= 3.7 required for:
+# - asyncio (concurrent agent execution)
+# - dataclasses (structured data)
+# - typing (type hints)
+# - enum (enumerations)
+# - json (data serialization)
+# - datetime (timestamps)
+# - uuid (correlation IDs)
+# - logging (structured logging)
+# - argparse (CLI argument parsing)
+# - pathlib (file paths)
+
+# =============================================================================
+# LLM Provider Dependencies (choose one or more based on your preferred provider)
+# =============================================================================
+# Configure which provider to use via LLM_PROVIDER environment variable
+# If no API key is set, the system will use mock LLM responses automatically
+
+# Google Gemini - Cost-effective option (default provider)
+# Models: gemini-1.5-pro, gemini-1.5-flash, gemini-1.0-pro
+google-generativeai>=0.3.0
+
+# Anthropic Claude - Best for complex reasoning
+# Models: claude-sonnet-4-20250514, claude-opus-4-20250514, claude-3-5-sonnet-20241022
+anthropic>=0.18.0
+
+# OpenAI GPT - Native JSON mode support
+# Models: gpt-4o, gpt-4-turbo, gpt-4, gpt-3.5-turbo
+openai>=1.0.0
+
+# =============================================================================
+# Communication Platform Dependencies
+# =============================================================================
+
+# Slack integration (for collecting Slack communications)
+# If not installed or no SLACK_TOKEN set, uses mock Slack data
+slack-sdk>=3.19.0
+
+# Microsoft Teams integration (for collecting Teams communications)
+# Also used for HTTP client in testing
+# If not installed or no Azure AD credentials set, uses mock Teams data
+httpx>=0.24.0
+
+# =============================================================================
+# Dashboard and API Dependencies
+# =============================================================================
+
+# FastAPI Backend (for real-time dashboard)
+fastapi>=0.104.0  # FastAPI web framework
+uvicorn[standard]>=0.24.0  # ASGI server
+websockets>=12.0  # WebSocket support
+
+# System metrics collection
+psutil>=5.9.0  # System metrics for observability
+
+# =============================================================================
+# Installation Options
+# =============================================================================
+# Install all dependencies:
+#   pip install -r requirements.txt
+#
+# Install only LLM providers:
+#   pip install google-generativeai anthropic openai
+#
+# Install only specific provider:
+#   pip install google-generativeai  # For Gemini (default)
+#   pip install anthropic  # For Claude
+#   pip install openai     # For GPT
+#
+# Minimal install (just communications):
+#   pip install slack-sdk httpx

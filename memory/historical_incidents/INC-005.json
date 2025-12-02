@@ -1,0 +1,42 @@
+{
+  "incident_id": "INC-20241223-005",
+  "title": "Service Overload - Unexpected Traffic Spike",
+  "severity": "critical",
+  "status": "resolved",
+  "start_time": "2024-12-23T11:00:00Z",
+  "end_time": "2024-12-23T12:30:00Z",
+  "affected_services": ["checkout-service", "inventory-service"],
+  "reported_by": "Platform Team",
+  "root_cause_analysis": {
+    "root_causes": [
+      {
+        "description": "Marketing campaign drove 10x normal traffic without capacity planning notification to engineering",
+        "hypothesis": "Holiday sale campaign launched without infrastructure scaling preparation",
+        "confidence": 0.95
+      }
+    ],
+    "failure_pattern": "resource_exhaustion",
+    "affected_components": ["checkout-service", "inventory-service", "load-balancer"],
+    "contributing_factors": [
+      "No communication between marketing and engineering",
+      "Auto-scaling not configured for anticipated load",
+      "Rate limiting not enabled"
+    ]
+  },
+  "resolution": {
+    "actions": [
+      "Manually scaled checkout-service from 5 to 25 pods",
+      "Enabled rate limiting on API gateway",
+      "Added capacity for inventory-service"
+    ],
+    "preventive_measures": [
+      "Establish marketing-engineering coordination process",
+      "Pre-configure auto-scaling for known events",
+      "Implement proactive capacity planning"
+    ]
+  },
+  "recommendations": [
+    "Create campaign launch checklist with infrastructure review",
+    "Implement predictive auto-scaling based on marketing calendar"
+  ]
+}

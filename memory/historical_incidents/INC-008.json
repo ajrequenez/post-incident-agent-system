@@ -1,0 +1,42 @@
+{
+  "incident_id": "INC-20241216-008",
+  "title": "Stale Data Served to Users - Cache Invalidation Failure",
+  "severity": "medium",
+  "status": "resolved",
+  "start_time": "2024-12-16T10:30:00Z",
+  "end_time": "2024-12-16T11:15:00Z",
+  "affected_services": ["product-service", "redis-cache"],
+  "reported_by": "Backend Team",
+  "root_cause_analysis": {
+    "root_causes": [
+      {
+        "description": "Cache invalidation message queue backed up due to Redis Pub/Sub connection timeout",
+        "hypothesis": "Network partition between product-service and Redis caused missed invalidation messages",
+        "confidence": 0.82
+      }
+    ],
+    "failure_pattern": "data_inconsistency",
+    "affected_components": ["product-service", "redis-cache", "message-queue"],
+    "contributing_factors": [
+      "No retry logic for cache invalidation",
+      "Network connectivity not monitored",
+      "TTL on cached data too long (24 hours)"
+    ]
+  },
+  "resolution": {
+    "actions": [
+      "Flushed all product cache entries",
+      "Fixed Redis connection handling with retry logic",
+      "Reduced cache TTL from 24h to 6h"
+    ],
+    "preventive_measures": [
+      "Add retry logic for cache invalidation",
+      "Monitor Redis connection health",
+      "Implement cache staleness detection"
+    ]
+  },
+  "recommendations": [
+    "Implement cache-aside pattern with database fallback",
+    "Add cache consistency verification tests"
+  ]
+}

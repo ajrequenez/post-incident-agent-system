@@ -21,12 +21,70 @@ This system uses multiple specialized agents that communicate via an Agent-to-Ag
 └─────────┘ └────────┘ └──────┘  └─────────────┘
 ```
 
+### Agent Communication Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Orch as Orchestrator<br/>(State Machine)
+    participant EC as Evidence<br/>Collector
+    participant TB as Timeline<br/>Builder
+    participant RCA as Root Cause<br/>Analyzer
+    participant LA as Learning<br/>Agent
+    participant DG as Documentation<br/>Generator
+
+    User->>Orch: Start Investigation
+    Note over Orch: Phase: COLLECTING
+
+    Orch->>EC: TASK_ASSIGNED<br/>(collect evidence)
+    activate EC
+    EC->>EC: Gather logs, metrics,<br/>alerts, traces, Slack/Teams
+    EC->>Orch: EVIDENCE_COLLECTED<br/>(evidence data)
+    deactivate EC
+
+    Note over Orch: Phase: ANALYZING
+
+    Orch->>TB: TASK_ASSIGNED<br/>(build timeline)
+    activate TB
+    TB->>TB: Order events,<br/>detect phases,<br/>infer causality
+    TB->>Orch: TIMELINE_BUILT<br/>(timeline data)
+    deactivate TB
+
+    Orch->>RCA: TASK_ASSIGNED<br/>(analyze root cause)
+    activate RCA
+    RCA->>RCA: Generate hypotheses,<br/>Five Whys,<br/>cascade analysis
+    RCA->>Orch: ROOT_CAUSE_IDENTIFIED<br/>(analysis data)
+    deactivate RCA
+
+    Note over Orch: Phase: LEARNING
+
+    Orch->>LA: TASK_ASSIGNED<br/>(learn patterns)
+    activate LA
+    LA->>LA: Search similar incidents,<br/>detect patterns,<br/>generate preventive measures
+    LA->>Orch: LEARNING_COMPLETE<br/>(insights data)
+    deactivate LA
+
+    Note over Orch: Phase: DOCUMENTING
+
+    Orch->>DG: TASK_ASSIGNED<br/>(generate report)
+    activate DG
+    DG->>DG: Create comprehensive<br/>JSON report with<br/>all findings
+    DG->>Orch: DOCUMENTATION_GENERATED<br/>(report data)
+    deactivate DG
+
+    Note over Orch: Phase: COMPLETE
+    Orch->>User: Investigation Complete<br/>(report saved)
+
+    Note over Orch,DG: All messages flow through Orchestrator's<br/>message router with correlation IDs,<br/>heartbeats every 30s, dead letter queue
+```
+
 ### State Machine Phases
 
 1. **COLLECTING**: Gather evidence from data sources (logs, metrics, alerts, traces)
 2. **ANALYZING**: Build timeline and identify root causes
-3. **DOCUMENTING**: Generate comprehensive incident report
-4. **COMPLETE**: Investigation finished
+3. **LEARNING**: Detect patterns and find similar historical incidents
+4. **DOCUMENTING**: Generate comprehensive incident report
+5. **COMPLETE**: Investigation finished
 
 ## Features
 
@@ -518,7 +576,7 @@ View pattern database stats in the report's `pattern_statistics` section:
 - `--end`: End time for Slack collection (ISO format). Defaults to incident end_time
 - `--simulate-incident`: Incident pattern to simulate (memory_leak, traffic_spike, database_issue, deploy_failure, normal)
 - `--duration`: Override incident duration in seconds (only used with --simulate-incident)
-- `--use-llm`: Use LLM API for intelligent root cause analysis (requires LLM API Key)
+- `--use-llm`: Use Claude API for intelligent root cause analysis (requires ANTHROPIC_API_KEY)
 
 ## Incident JSON Format
 
